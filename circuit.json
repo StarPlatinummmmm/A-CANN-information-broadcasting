@@ -1,0 +1,166 @@
+{
+  "loc_land": [
+    [
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      0.75,
+      0.75
+    ]
+  ],
+  "N_dis": 36,
+  "N_theta": 64,
+  "a_land": 0.06,
+  "spike_num": 19200,
+  "num_mec": 20,
+  "num_module": 5,
+  "num_band": 180,
+  "tau": 1.0,
+  "tau_v": 50.0,
+  "tau_W": 500,
+  "tau_W_in": 20000,
+  "norm_fac": 0.15,
+  "env_type": "normal",
+  "hpc_context_gain": 60.0,
+  "hpc_context_scale_squared": false,
+  "hpc_phase_projection_width_matrix": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "hpc_projection_strength": 1.0,
+  "hpc_projection_strength_modules": [
+    264.8731976434385,
+    198.65489823257886,
+    158.92391858606308,
+    132.43659882171926,
+    113.51708470433077
+  ],
+  "hpc_grid_size": 80,
+  "hpc_rate_inhibition_per_neuron": 0.0001,
+  "hpc_recurrent_strength_modules": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    4.0
+  ],
+  "mec_spacing_max": 0.3310914970542981,
+  "mec_spacing_ratio": 1.6487212707001282,
+  "mec_phase_bump_width": 1.0,
+  "mec_grid_output_source": "recurrent",
+  "mec_i_dir_gain": 1.0,
+  "mec_i_dir_shift": 0.19,
+  "mec_i_dir_shift_space": "intrinsic_phase_radians",
+  "mec_linear_speed_min": 2e-06,
+  "mec_linear_speed_max": 5e-05,
+  "theta_phase_offset_gc": -1.3962634015954636,
+  "mec_mbar_modules": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "mbar_grid": 5.0,
+  "A_grid": 6.0,
+  "mec_anchor_amplitudes": [
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0
+  ],
+  "mec_recurrent_strength": 5.0,
+  "mec_global_inhibition": 1.0,
+  "mec_input_gaussian_factor": 0.5,
+  "tau_grid": 10.0,
+  "tau_v_g": 100.0,
+  "num_hd": 128,
+  "tau_hd": 10.0,
+  "tau_v_hd": 100.0,
+  "mbar_hd": 6.0,
+  "mbar_hd_sweep": 6.0,
+  "mbar_hd_anchor": 6.0,
+  "hdc_mbar_modules": [
+    3.0,
+    4.25,
+    5.500000000000001,
+    6.75,
+    8.0
+  ],
+  "hdc_theta0_anchor_boost": 0.0,
+  "A_hd": 90.0,
+  "J0_hd": 56.0,
+  "a_hd": 0.4,
+  "k_hd": 0.071,
+  "a_theta_lvc": 0.08571428571428572,
+  "hpc_grid_sizes": [
+    80,
+    80,
+    80
+  ],
+  "hpc_world_widths": [
+    0.019385351371663764,
+    0.03196104114645796,
+    0.052694848371887246
+  ],
+  "w_back_learning_rule": "theta_phase_error",
+  "w_back_prior_count": 200.0,
+  "mec_anchor_mode": "path_integration",
+  "mec_spacings": [
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28
+  ],
+  "mec_angles": [
+    0.0,
+    0.10471975511965978,
+    0.20943951023931956,
+    0.3141592653589793,
+    0.4188790204786391
+  ]
+}

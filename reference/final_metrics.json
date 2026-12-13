@@ -1,0 +1,1738 @@
+[
+  {
+    "experiment": "main_learning",
+    "condition": "Ours, with sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.5060513019561768,
+    "sample_sd": 0.012211044851242482,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "Ours, without sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6114047551502555,
+    "sample_sd": 0.013706634234055087,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "VH, with sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.5522787985088023,
+    "sample_sd": 0.009441007298852359,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "VH, without sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.7691975373377118,
+    "sample_sd": 0.022332392606131627,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "ALPaCA",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6278790235519409,
+    "sample_sd": 0.0042244206883652454,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "Ours, with sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.24400205413500467,
+    "sample_sd": 0.004083560726200939,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "Ours, without sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.21057937334623744,
+    "sample_sd": 0.005861739417218823,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "VH, with sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.1199820329493675,
+    "sample_sd": 0.0037221970528668012,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "VH, without sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.19464284563638726,
+    "sample_sd": 0.0022478291916811586,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "ALPaCA",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.4904561936855316,
+    "sample_sd": 0.0022772546906932867,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "Ours, with sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.618249773979187,
+    "sample_sd": 0.01295217780747552,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "Ours, without sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.7831476082631422,
+    "sample_sd": 0.011025985362144617,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "VH, with sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.7375880555971008,
+    "sample_sd": 0.006243165521222796,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "VH, without sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 1.015433854396201,
+    "sample_sd": 0.01758320794409828,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "main_learning",
+    "condition": "ALPaCA",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6867551604906718,
+    "sample_sd": 0.0039322968107071915,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "θ=0",
+    "region": "all",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.2706112364927928,
+    "sample_sd": 0.002695737498877561,
+    "endpoint_group": "long4m_theta0",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "θ=1",
+    "region": "all",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.3792428870995839,
+    "sample_sd": 0.003889562837991451,
+    "endpoint_group": "long4m_theta1",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "Annealing",
+    "region": "all",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.244294211268425,
+    "sample_sd": 0.0021659159615403,
+    "endpoint_group": "long4m_annealing",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "θ=0",
+    "region": "visited",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.08996675163507462,
+    "sample_sd": 0.0018011023240291815,
+    "endpoint_group": "long4m_theta0",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "θ=1",
+    "region": "visited",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.2572399389786954,
+    "sample_sd": 0.0030430924845130944,
+    "endpoint_group": "long4m_theta1",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "Annealing",
+    "region": "visited",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.06757244964440663,
+    "sample_sd": 0.001461740194080179,
+    "endpoint_group": "long4m_annealing",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "θ=0",
+    "region": "unvisited",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.9231304128964742,
+    "sample_sd": 0.010566685207897525,
+    "endpoint_group": "long4m_theta0",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "θ=1",
+    "region": "unvisited",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.8199602564175924,
+    "sample_sd": 0.009766954119566658,
+    "endpoint_group": "long4m_theta1",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "long4m_learning",
+    "condition": "Annealing",
+    "region": "unvisited",
+    "duration_s": 4000.0,
+    "n": 3,
+    "mean": 0.882630447546641,
+    "sample_sd": 0.007933214799166666,
+    "endpoint_group": "long4m_annealing",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "main_10seed",
+    "condition": "Sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.5089066535234451,
+    "sample_sd": 0.008452000172544126,
+    "endpoint_group": "with",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "main_10seed",
+    "condition": "No sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6165674805641175,
+    "sample_sd": 0.008553091447111279,
+    "endpoint_group": "without",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "main_10seed",
+    "condition": "Sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.24537858963012696,
+    "sample_sd": 0.006359455488474422,
+    "endpoint_group": "with",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "main_10seed",
+    "condition": "No sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.21314483433961867,
+    "sample_sd": 0.005516117909410289,
+    "endpoint_group": "without",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "main_10seed",
+    "condition": "Sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6189021229743957,
+    "sample_sd": 0.009854372387816435,
+    "endpoint_group": "with",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "main_10seed",
+    "condition": "No sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.7849475800991058,
+    "sample_sd": 0.007079943988437203,
+    "endpoint_group": "without",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "Full model",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.5089066535234451,
+    "sample_sd": 0.008452000172544126,
+    "endpoint_group": "with",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "Same scale ×5",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6530294060707093,
+    "sample_sd": 0.010173921429471473,
+    "endpoint_group": "same_scale",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "Recurrence removed",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6394802749156951,
+    "sample_sd": 0.011395088337230798,
+    "endpoint_group": "recurrence_j0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "θ=1",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.5089066535234451,
+    "sample_sd": 0.008452000172544126,
+    "endpoint_group": "with",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "θ=0.25",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6603276193141937,
+    "sample_sd": 0.0076686826183512665,
+    "endpoint_group": "theta_0.25",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "θ=0.5",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6583551883697509,
+    "sample_sd": 0.007719602577677274,
+    "endpoint_group": "theta_0.5",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "ablations_10seed",
+    "condition": "θ=0.75",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6434866607189178,
+    "sample_sd": 0.008050465545208134,
+    "endpoint_group": "theta_0.75",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "scale_and_recurrence_3seed",
+    "condition": "with",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.5060513019561768,
+    "sample_sd": 0.012211044851242482,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "scale_and_recurrence_3seed",
+    "condition": "same_scale",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6431640982627869,
+    "sample_sd": 0.007431312176756385,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "scale_and_recurrence_3seed",
+    "condition": "recurrence_j0",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6287088195482889,
+    "sample_sd": 0.0006854758578579282,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "fixed_theta_3seed",
+    "condition": "θ=0",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6114047551502555,
+    "sample_sd": 0.013706634234055087,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "fixed_theta_3seed",
+    "condition": "θ=0.25",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6550388336181641,
+    "sample_sd": 0.010913845420381882,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "fixed_theta_3seed",
+    "condition": "θ=0.5",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6530298789342245,
+    "sample_sd": 0.01102233614272242,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "fixed_theta_3seed",
+    "condition": "θ=0.75",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.637968897819519,
+    "sample_sd": 0.011804698081938535,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "fixed_theta_3seed",
+    "condition": "θ=1",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.5060513019561768,
+    "sample_sd": 0.012211044851242482,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "Sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.5060513019561768,
+    "sample_sd": 0.012211044851242482,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "No sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6114047551502555,
+    "sample_sd": 0.013706634234055087,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "Random local jitter",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.5448916157086691,
+    "sample_sd": 0.013114264396342161,
+    "endpoint_group": "random_jitter",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "Sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.24400205413500467,
+    "sample_sd": 0.004083560726200939,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "No sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.21057937334623744,
+    "sample_sd": 0.005861739417218823,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "Random local jitter",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.3229835232098897,
+    "sample_sd": 0.0043168352499805855,
+    "endpoint_group": "random_jitter",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "Sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.618249773979187,
+    "sample_sd": 0.01295217780747552,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "No sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.7831476082631422,
+    "sample_sd": 0.011025985362144617,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "jitter_learning",
+    "condition": "Random local jitter",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6399500370025635,
+    "sample_sd": 0.012300253015953359,
+    "endpoint_group": "random_jitter",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "noise_learning",
+    "condition": "Sweeps, 10 dB",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.506376326084137,
+    "sample_sd": 0.012194921858791173,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "noise_learning",
+    "condition": "No sweeps, 10 dB",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6136679848035177,
+    "sample_sd": 0.01355058269515427,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "noise_learning",
+    "condition": "Sweeps, 10 dB",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.2446853071451187,
+    "sample_sd": 0.004069574553491446,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "noise_learning",
+    "condition": "No sweeps, 10 dB",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.21648235122362772,
+    "sample_sd": 0.005712380770631629,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "noise_learning",
+    "condition": "Sweeps, 10 dB",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.6184213757514954,
+    "sample_sd": 0.012936521260099731,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "noise_learning",
+    "condition": "No sweeps, 10 dB",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 3,
+    "mean": 0.7838493982950846,
+    "sample_sd": 0.010958185862761517,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_shared_ovc_hard_cutoff_3p6m",
+    "condition": "theta=1",
+    "region": "all",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.5309857726097107,
+    "sample_sd": 0.01257655377082995,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_shared_ovc_hard_cutoff_3p6m",
+    "condition": "theta=1",
+    "region": "visited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.2607467869917552,
+    "sample_sd": 0.0013344582811720528,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_shared_ovc_hard_cutoff_3p6m",
+    "condition": "theta=1",
+    "region": "unvisited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.6467374761899313,
+    "sample_sd": 0.012502881133523993,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_shared_ovc_hard_cutoff_3p6m",
+    "condition": "theta=0",
+    "region": "all",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.6415848533312479,
+    "sample_sd": 0.012397440485009707,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_shared_ovc_hard_cutoff_3p6m",
+    "condition": "theta=0",
+    "region": "visited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.22597524523735046,
+    "sample_sd": 0.004360841150953268,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_shared_ovc_hard_cutoff_3p6m",
+    "condition": "theta=0",
+    "region": "unvisited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.8197298645973206,
+    "sample_sd": 0.008239710752785094,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "bump_broadened_to_sweep_extent",
+    "condition": "gaussian",
+    "region": "all",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.6033678650856018,
+    "sample_sd": 0.013606231774509828,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "bump_broadened_to_sweep_extent",
+    "condition": "gaussian",
+    "region": "visited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.23657063643137613,
+    "sample_sd": 0.006061693906975777,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "bump_broadened_to_sweep_extent",
+    "condition": "gaussian",
+    "region": "unvisited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.760489304860433,
+    "sample_sd": 0.01229939266676735,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "q8_mec_dc_adaptation_off",
+    "condition": "without",
+    "region": "all",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.6136051416397095,
+    "sample_sd": 0.013550296794839621,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "q8_mec_dc_adaptation_off",
+    "condition": "without",
+    "region": "visited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.21628662943840027,
+    "sample_sd": 0.005710996385716602,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "q8_mec_dc_adaptation_off",
+    "condition": "without",
+    "region": "unvisited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.783843477567037,
+    "sample_sd": 0.010958113397858956,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "vh_theta0_update_rule",
+    "condition": "delta",
+    "region": "all",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.9298427983357899,
+    "sample_sd": 0.004709576944405754,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "vh_theta0_update_rule",
+    "condition": "delta",
+    "region": "visited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.8318354357582103,
+    "sample_sd": 0.004782410963466748,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "vh_theta0_update_rule",
+    "condition": "delta",
+    "region": "unvisited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.9718331928817472,
+    "sample_sd": 0.006351096186238694,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "vh_theta0_update_rule",
+    "condition": "pinv",
+    "region": "all",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.7691975373377118,
+    "sample_sd": 0.022332392606131627,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "vh_theta0_update_rule",
+    "condition": "pinv",
+    "region": "visited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 0.19464284563638726,
+    "sample_sd": 0.0022478291916811586,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "vh_theta0_update_rule",
+    "condition": "pinv",
+    "region": "unvisited",
+    "duration_s": 400,
+    "n": 3,
+    "mean": 1.015433854396201,
+    "sample_sd": 0.01758320794409828,
+    "endpoint_group": "",
+    "seeds": []
+  },
+  {
+    "experiment": "historical_adaptation_off_10seed",
+    "condition": "No sweeps, MEC/DC adaptation off",
+    "region": "all",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.6186889946460724,
+    "sample_sd": 0.008458242599148496,
+    "endpoint_group": "without_adaptation_off",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "historical_adaptation_off_10seed",
+    "condition": "No sweeps, MEC/DC adaptation off",
+    "region": "visited",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.21878496408462525,
+    "sample_sd": 0.00544746177803942,
+    "endpoint_group": "without_adaptation_off",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "historical_adaptation_off_10seed",
+    "condition": "No sweeps, MEC/DC adaptation off",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "n": 10,
+    "mean": 0.7855995118618011,
+    "sample_sd": 0.007038035144906361,
+    "endpoint_group": "without_adaptation_off",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      242,
+      243,
+      244
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "θ=0",
+    "region": "all",
+    "duration_s": 4000.0,
+    "mean": 0.2712251961231232,
+    "sample_sd": 0.0030629571364243933,
+    "n": 10,
+    "endpoint_group": "long4m_theta0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "θ=0",
+    "region": "visited",
+    "duration_s": 4000.0,
+    "mean": 0.09139591008424759,
+    "sample_sd": 0.001701174442922746,
+    "n": 10,
+    "endpoint_group": "long4m_theta0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "θ=0",
+    "region": "unvisited",
+    "duration_s": 4000.0,
+    "mean": 0.9258325755596161,
+    "sample_sd": 0.0076316849726726105,
+    "n": 10,
+    "endpoint_group": "long4m_theta0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "θ=1",
+    "region": "all",
+    "duration_s": 4000.0,
+    "mean": 0.3760873854160309,
+    "sample_sd": 0.0037419012039974233,
+    "n": 10,
+    "endpoint_group": "long4m_theta1",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "θ=1",
+    "region": "visited",
+    "duration_s": 4000.0,
+    "mean": 0.25526502019296393,
+    "sample_sd": 0.003209907670640862,
+    "n": 10,
+    "endpoint_group": "long4m_theta1",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "θ=1",
+    "region": "unvisited",
+    "duration_s": 4000.0,
+    "mean": 0.815944242477417,
+    "sample_sd": 0.00798254913414151,
+    "n": 10,
+    "endpoint_group": "long4m_theta1",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "Annealing",
+    "region": "all",
+    "duration_s": 4000.0,
+    "mean": 0.2443226769566536,
+    "sample_sd": 0.0025484527636603343,
+    "n": 10,
+    "endpoint_group": "long4m_annealing",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "Annealing",
+    "region": "visited",
+    "duration_s": 4000.0,
+    "mean": 0.06847232133150101,
+    "sample_sd": 0.0014697329365617729,
+    "n": 10,
+    "endpoint_group": "long4m_annealing",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "long4m_10seed",
+    "condition": "Annealing",
+    "region": "unvisited",
+    "duration_s": 4000.0,
+    "mean": 0.8844896674156189,
+    "sample_sd": 0.008487481233471685,
+    "n": 10,
+    "endpoint_group": "long4m_annealing",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Ours, with sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.5060513019561768,
+    "sample_sd": 0.012211044851242482,
+    "n": 3,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Ours, with sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.24400205413500467,
+    "sample_sd": 0.004083560726200939,
+    "n": 3,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Ours, with sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 0.618249773979187,
+    "sample_sd": 0.01295217780747552,
+    "n": 3,
+    "endpoint_group": "paper_with",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Ours, without sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.6114047551502555,
+    "sample_sd": 0.013706634234055087,
+    "n": 3,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Ours, without sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.21057937334623744,
+    "sample_sd": 0.005861739417218823,
+    "n": 3,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Ours, without sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 0.7831476082631422,
+    "sample_sd": 0.011025985362144617,
+    "n": 3,
+    "endpoint_group": "paper_without",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Random local jitter",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.5448916157086691,
+    "sample_sd": 0.013114264396342161,
+    "n": 3,
+    "endpoint_group": "random_jitter",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Random local jitter",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.3229835232098897,
+    "sample_sd": 0.0043168352499805855,
+    "n": 3,
+    "endpoint_group": "random_jitter",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Random local jitter",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 0.6399500370025635,
+    "sample_sd": 0.012300253015953359,
+    "n": 3,
+    "endpoint_group": "random_jitter",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Straight-ahead sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.5841414133707682,
+    "sample_sd": 0.013292007628580555,
+    "n": 3,
+    "endpoint_group": "straight_ahead",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Straight-ahead sweeps",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.2148088961839676,
+    "sample_sd": 0.0011532029997437033,
+    "n": 3,
+    "endpoint_group": "straight_ahead",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "spatial_broadcasting_controls",
+    "condition": "Straight-ahead sweeps",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 0.7424201567967733,
+    "sample_sd": 0.010481008805889922,
+    "n": 3,
+    "endpoint_group": "straight_ahead",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "vh",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.8342658866807642,
+    "sample_sd": 0.06627305117768567,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_vh",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "vh",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.22616387028070659,
+    "sample_sd": 0.030658457569877486,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_vh",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "vh",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 1.0947208614535813,
+    "sample_sd": 0.0710227076734666,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_vh",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "theta0",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.6410319606463114,
+    "sample_sd": 0.01217175497068118,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_theta0",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "theta0",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.2232062965631485,
+    "sample_sd": 0.0036227785269892484,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_theta0",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "theta0",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 0.8201255400975546,
+    "sample_sd": 0.00800195050131432,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_theta0",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "theta1",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.530055046081543,
+    "sample_sd": 0.012220094797598537,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_theta1",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "theta1",
+    "region": "visited",
+    "duration_s": 400.0,
+    "mean": 0.2584974765777588,
+    "sample_sd": 0.002088916793506119,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_theta1",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "shared_ovc_smooth_3p5_3p6m",
+    "condition": "theta1",
+    "region": "unvisited",
+    "duration_s": 400.0,
+    "mean": 0.6463660399119059,
+    "sample_sd": 0.012023080283229333,
+    "n": 3,
+    "endpoint_group": "sovc_smooth_theta1",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "sensory_code_object_specific",
+    "condition": "vh",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.7566615373142501,
+    "sample_sd": 0.023344209208399278,
+    "n": 3,
+    "endpoint_group": "object_specific_vh",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "sensory_code_object_specific",
+    "condition": "ours_with_sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.5063089827696482,
+    "sample_sd": 0.010689682578681728,
+    "n": 3,
+    "endpoint_group": "object_specific_ours_with_sweeps",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "sensory_code_boundary_distance",
+    "condition": "vh",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.7060664193935112,
+    "sample_sd": 0.02352075995889081,
+    "n": 3,
+    "endpoint_group": "boundary_distance_vh",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "experiment": "sensory_code_boundary_distance",
+    "condition": "ours_with_sweeps",
+    "region": "all",
+    "duration_s": 400.0,
+    "mean": 0.49197496970494586,
+    "sample_sd": 0.009985890864929708,
+    "n": 3,
+    "endpoint_group": "boundary_distance_ours_with_sweeps",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  }
+]

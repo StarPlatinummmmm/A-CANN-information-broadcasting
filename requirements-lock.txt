@@ -1,0 +1,9 @@
+brainpy==2.8.0
+brainstate==0.5.2
+jax==0.10.2
+jaxlib==0.10.2
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.0
+Pillow>=10
+pytest>=8

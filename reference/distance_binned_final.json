@@ -1,0 +1,218 @@
+[
+  {
+    "seed": 42,
+    "low_m": 0.15,
+    "high_m": 0.3,
+    "n": 589,
+    "with_error": 0.30924928188323975,
+    "without_error": 0.4939638376235962
+  },
+  {
+    "seed": 42,
+    "low_m": 0.3,
+    "high_m": 0.45,
+    "n": 407,
+    "with_error": 0.4992077946662903,
+    "without_error": 0.8028399348258972
+  },
+  {
+    "seed": 42,
+    "low_m": 0.45,
+    "high_m": 0.6,
+    "n": 292,
+    "with_error": 0.7232293486595154,
+    "without_error": 0.931056797504425
+  },
+  {
+    "seed": 42,
+    "low_m": 0.6,
+    "high_m": 0.9,
+    "n": 341,
+    "with_error": 0.9559882879257202,
+    "without_error": 1.0063390731811523
+  },
+  {
+    "seed": 42,
+    "low_m": 0.9,
+    "high_m": 1.2,
+    "n": 145,
+    "with_error": 1.067755103111267,
+    "without_error": 1.0482041835784912
+  },
+  {
+    "seed": 42,
+    "low_m": 1.2,
+    "high_m": 1.8,
+    "n": 63,
+    "with_error": 1.0461381673812866,
+    "without_error": 1.016342043876648
+  },
+  {
+    "seed": 42,
+    "low_m": 1.8,
+    "high_m": 2.4,
+    "n": 4,
+    "with_error": 1.0628657341003418,
+    "without_error": 1.0301311016082764
+  },
+  {
+    "seed": 42,
+    "low_m": 2.4,
+    "high_m": 3.6,
+    "n": 0,
+    "with_error": null,
+    "without_error": null
+  },
+  {
+    "seed": 42,
+    "low_m": 3.6,
+    "high_m": 6.0,
+    "n": 0,
+    "with_error": null,
+    "without_error": null
+  },
+  {
+    "seed": 43,
+    "low_m": 0.15,
+    "high_m": 0.3,
+    "n": 597,
+    "with_error": 0.3009077310562134,
+    "without_error": 0.46644458174705505
+  },
+  {
+    "seed": 43,
+    "low_m": 0.3,
+    "high_m": 0.45,
+    "n": 416,
+    "with_error": 0.48616930842399597,
+    "without_error": 0.7918669581413269
+  },
+  {
+    "seed": 43,
+    "low_m": 0.45,
+    "high_m": 0.6,
+    "n": 294,
+    "with_error": 0.7065773010253906,
+    "without_error": 0.9246560335159302
+  },
+  {
+    "seed": 43,
+    "low_m": 0.6,
+    "high_m": 0.9,
+    "n": 309,
+    "with_error": 0.9617493152618408,
+    "without_error": 1.0127123594284058
+  },
+  {
+    "seed": 43,
+    "low_m": 0.9,
+    "high_m": 1.2,
+    "n": 136,
+    "with_error": 1.1275134086608887,
+    "without_error": 1.0874191522598267
+  },
+  {
+    "seed": 43,
+    "low_m": 1.2,
+    "high_m": 1.8,
+    "n": 32,
+    "with_error": 1.1235771179199219,
+    "without_error": 1.0904803276062012
+  },
+  {
+    "seed": 43,
+    "low_m": 1.8,
+    "high_m": 2.4,
+    "n": 1,
+    "with_error": 1.2102564573287964,
+    "without_error": 1.2178391218185425
+  },
+  {
+    "seed": 43,
+    "low_m": 2.4,
+    "high_m": 3.6,
+    "n": 0,
+    "with_error": null,
+    "without_error": null
+  },
+  {
+    "seed": 43,
+    "low_m": 3.6,
+    "high_m": 6.0,
+    "n": 0,
+    "with_error": null,
+    "without_error": null
+  },
+  {
+    "seed": 44,
+    "low_m": 0.15,
+    "high_m": 0.3,
+    "n": 580,
+    "with_error": 0.32251375913619995,
+    "without_error": 0.49254128336906433
+  },
+  {
+    "seed": 44,
+    "low_m": 0.3,
+    "high_m": 0.45,
+    "n": 409,
+    "with_error": 0.509367823600769,
+    "without_error": 0.8020350933074951
+  },
+  {
+    "seed": 44,
+    "low_m": 0.45,
+    "high_m": 0.6,
+    "n": 293,
+    "with_error": 0.7182062268257141,
+    "without_error": 0.9228605031967163
+  },
+  {
+    "seed": 44,
+    "low_m": 0.6,
+    "high_m": 0.9,
+    "n": 364,
+    "with_error": 0.9206959009170532,
+    "without_error": 0.9917200803756714
+  },
+  {
+    "seed": 44,
+    "low_m": 0.9,
+    "high_m": 1.2,
+    "n": 154,
+    "with_error": 1.0963321924209595,
+    "without_error": 1.0773423910140991
+  },
+  {
+    "seed": 44,
+    "low_m": 1.2,
+    "high_m": 1.8,
+    "n": 34,
+    "with_error": 1.211555004119873,
+    "without_error": 1.164750099182129
+  },
+  {
+    "seed": 44,
+    "low_m": 1.8,
+    "high_m": 2.4,
+    "n": 1,
+    "with_error": 1.2506955862045288,
+    "without_error": 1.0948877334594727
+  },
+  {
+    "seed": 44,
+    "low_m": 2.4,
+    "high_m": 3.6,
+    "n": 0,
+    "with_error": null,
+    "without_error": null
+  },
+  {
+    "seed": 44,
+    "low_m": 3.6,
+    "high_m": 6.0,
+    "n": 0,
+    "with_error": null,
+    "without_error": null
+  }
+]

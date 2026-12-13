@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this code."
+type: software
+title: "Theta sweeps accelerate cognitive map learning by broadcasting information to unvisited regions"
+license: MIT
+authors:
+  - {given-names: Tianhao, family-names: Chu, affiliation: Peking University}
+  - {given-names: Jinfan, family-names: He, affiliation: Peking University}
+  - {given-names: Zilong, family-names: Ji, affiliation: University College London}
+  - {given-names: Fang, family-names: Fang, affiliation: Peking University}
+  - {given-names: Si, family-names: Wu, affiliation: Peking University, email: siwu@pku.edu.cn}
+preferred-citation:
+  type: article
+  authors:
+    - {given-names: Tianhao, family-names: Chu, affiliation: Peking University}
+    - {given-names: Jinfan, family-names: He, affiliation: Peking University}
+    - {given-names: Zilong, family-names: Ji, affiliation: University College London}
+    - {given-names: Fang, family-names: Fang, affiliation: Peking University}
+    - {given-names: Si, family-names: Wu, affiliation: Peking University, email: siwu@pku.edu.cn}
+  title: "Theta sweeps accelerate cognitive map learning by broadcasting information to unvisited regions"
+  journal: bioRxiv
+  year: 2026
+  doi: "10.64898/2026.09.26.754738"
