@@ -10,15 +10,21 @@
 <sup>2</sup> University College London<br>
 <sup>3,∗</sup> Correspondence to [Si Wu](mailto:siwu@pku.edu.cn)
 
-![Decoded positions in the medial entorhinal cortex and hippocampus with and without theta sweeps](examples/sweeps.gif)
+![Learning across a bend with theta off and on. Five grid modules trace alternating sweeps over the prediction error maps.](examples/broadcast.gif)
 
-*The same trajectory drives both conditions. The animation highlights the current 100 ms theta cycle.*
+*The animal follows the same path in both simulations. With theta on, five grid modules sweep to either side of the path. Lighter colors mark lower prediction error. The white contour follows the drop in error over the last 25 ms.*
+
+At 5 s, relative error has fallen by at least 20% over **0.54 m² with theta off** and **1.17 m² with theta on**. This close-up uses a sharper hippocampal readout in both conditions (β = 16). [View the same run at the reference width (β = 8)](examples/broadcast-baseline.gif).
 
 ## Overview
 
 How does an animal learn about places it has yet to visit? In this model, head-direction, grid and place cells generate theta sweeps that move the represented location away from the animal. An online readout associates these hippocampal patterns with sensory activity from the current location. Stationary queries then measure how well the learned map predicts sensory inputs across the arena.
 
 In the [400 s reference experiment](reference/final_metrics.csv), mean relative prediction error at unvisited locations falls from **0.783 without sweeps to 0.618 with sweeps** across three paired trajectories. At visited locations the corresponding errors are 0.211 and 0.244. Both conditions retain adaptation.
+
+![Decoded positions in the medial entorhinal cortex and hippocampus with and without theta sweeps](examples/sweeps.gif)
+
+*The same trajectory drives both conditions. The animation highlights the current 100 ms theta cycle.*
 
 ## Quick start
 
@@ -34,6 +40,19 @@ python reproduce.py reference
 ```
 
 On first use, `validate` runs the paired 500-step learning test and the 1.2 s decoding experiment. All inputs are included. Full training uses the same model with longer trajectories and a denser evaluation grid.
+
+### Recreate the opening movie
+
+The movie follows seed 42 for 5 s. Every 5 ms the model predicts sensory activity at 2,500 stationary locations in a 2.5 × 2.5 m window. The curves below the maps show the mean relative error in that window. The same β sets the sharpness of the hippocampal features during learning and evaluation. The circuit and five MEC trajectories stay fixed when β changes.
+
+Use a GPU for the stationary queries. Rendering requires Matplotlib 3.10 or later and FFmpeg with H.264 support on the system path or via `imageio-ffmpeg`.
+
+```bash
+python movie_data.py runs/closeup --beta 16
+python movie.py runs/closeup --out outputs/closeup
+```
+
+Use `--beta 8` with a separate output directory for the reference width. The 400 s experiments below use β = 8.
 
 ## Experiments
 
