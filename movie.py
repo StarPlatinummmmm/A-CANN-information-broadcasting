@@ -188,8 +188,9 @@ def scene(path, heading, runs):
         (history,) = ax.plot([], [], color="white", lw=0.68, alpha=0.48)
         (trail,) = ax.plot([], [], color="white", lw=1.03)
         trail.set_path_effects([effects.withStroke(linewidth=1.68, foreground="#0b2637a8")])
-        (guide,) = ax.plot([], [], color="white", lw=0.9, ls=(0, (2, 2)), alpha=0.9)
-        guide.set_path_effects([effects.withStroke(linewidth=1.13, foreground="#10263577")])
+        (guide,) = ax.plot([], [], color="white", lw=1.05, ls=(0, (2, 2)), markevery=[-1],
+                           ms=6.5, mec=INK, mew=0.6, zorder=3)
+        guide.set_path_effects([effects.withStroke(linewidth=1.6, foreground="#102635aa")])
         decodes = []
         for c in MODULES:
             (line,) = ax.plot([], [], color=c, lw=1.7, solid_capstyle="round", zorder=4)
@@ -273,7 +274,9 @@ def scene(path, heading, runs):
             animal.set_data(*position[:, None])
             animal.set_marker(tip)
             animal.set_markersize(7)
-            guide.set_data(*np.stack([position, position + 0.085 * direction]).T)
+            # The arena spans 10 m. A 32 cm arrow indicates heading, independent of speed.
+            guide.set_data(*np.stack([position, position + 0.032 * direction]).T)
+            guide.set_marker(tip)
             # Never draw a line across skipped cycles or across the 100 ms boundary.
             begin = max(0, end - TAIL, ((end - 1) // 100) * 100)
             xy = mec[begin:end]
