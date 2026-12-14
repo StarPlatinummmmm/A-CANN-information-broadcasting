@@ -91,3 +91,66 @@ def test_trajectory_codec(tmp_path):
         decoded = trajectory(42)
     for key, values in path.items():
         np.testing.assert_array_equal(decoded[key], values)
+
+
+def test_control_schedule_and_rates():
+    from protocols import protocol, ANNEAL, SCHEDULES, ABLATIONS, ON_RATE, OFF_RATE
+
+    assert protocol("main", 0).coefficient == OFF_RATE
+    assert protocol("main", 1).coefficient == ON_RATE
+    for name in (*SCHEDULES, *ABLATIONS):
+        spec = protocol(name)
+        assert spec.coefficient == ON_RATE
+        assert spec.duration == (4000000 if name in SCHEDULES else 400000)
+    spec = protocol("annealed")
+    assert [t for t, _ in ANNEAL] == [0, 600000, 1000000, 1400000, 1800000]
+    for (t, _), (next_t, value) in zip(ANNEAL, ANNEAL[1:]):
+        assert spec.theta_at(t) == spec.theta_at(next_t - 1)
+        assert spec.theta_at(next_t) == value
+    assert spec.theta_at(3999999) == 0.2
+    assert [protocol(n).theta_at(0) for n in ABLATIONS[2:]] == [0, 0.25, 0.5, 0.75, 1]
+
+
+def test_circuit_controls():
+    from neural_navigation.production import circuit_config
+
+    full = circuit_config("full")
+    same = circuit_config("same-scale")
+    zero = circuit_config("no-recurrence")
+    assert same.mec_spacings == [full.mec_spacings[2]] * 5
+    assert same.mec_angles == full.mec_angles
+    assert (
+        same.hpc_projection_strength_modules
+        == [full.hpc_projection_strength_modules[2]] * 5
+    )
+    assert zero.hpc_recurrent_strength_modules == [0.0] * 5
+    assert zero.mec_spacings == full.mec_spacings
+    assert same.hpc_recurrent_strength_modules == full.hpc_recurrent_strength_modules
+
+
+def test_long_path_generator_reproduces_packaged_prefix():
+    from trajectories import exploration_knots
+
+    with np.load(ROOT / "data/trajectory_seed42.npz") as data:
+        np.testing.assert_allclose(
+            exploration_knots(42, 20000), data["knots"][:2001], atol=1e-12
+        )
+
+
+def test_learning_curve_rejects_missing_pair():
+    from verify import check_curves
+
+    with pytest.raises(ValueError):
+        check_curves([])
+
+
+def test_learning_curve_rejects_changed_endpoint():
+    import csv
+    from verify import check_curves
+
+    with (ROOT / "validation/learning.csv").open() as handle:
+        rows = list(csv.DictReader(handle))
+    check_curves(rows, check_endpoints=True)
+    rows[-1]["unvisited"] = "0"
+    with pytest.raises(AssertionError):
+        check_curves(rows, check_endpoints=True)

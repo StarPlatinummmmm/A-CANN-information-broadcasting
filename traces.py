@@ -1,5 +1,6 @@
 """Decode paired MEC and hippocampal trajectories from the training circuit."""
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -8,8 +9,12 @@ from trajectories import trajectory
 from run import brainstate, build_model, jnp, offset, warmup
 
 
-def simulate(theta, trajectory, steps=1200):
+def simulate(theta, trajectory, steps=1200, *, match_recurrence=False):
     model = build_model(theta, 42)
+    if match_recurrence:
+        model.HPC_model_list[4].recurrent_strength = model.HPC_model_list[
+            0
+        ].recurrent_strength
     warmup(model, trajectory)
 
     @brainstate.transform.jit
@@ -52,5 +57,24 @@ def main():
     np.savez_compressed("outputs/traces.npz", **records)
 
 
+def module5_control():
+    """Isolate the larger CA3 gain of module 5 in the theta-off response."""
+    tr = trajectory(42)
+    mec, hpc = simulate(0, tr)
+    control_mec, control = simulate(0, tr, match_recurrence=True)
+    np.testing.assert_allclose(control_mec, mec, atol=1e-6)
+    np.testing.assert_allclose(control[:, :4], hpc[:, :4], atol=1e-6)
+    for label, centers in (("Default", hpc), ("Matched recurrence", control)):
+        delta = centers - tr["position"][: len(centers), None]
+        print(
+            label, "RMS offsets (cm)", np.sqrt(np.square(delta).sum(-1).mean(0)) * 1000
+        )
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--module5-control", action="store_true")
+    if parser.parse_args().module5_control:
+        module5_control()
+    else:
+        main()

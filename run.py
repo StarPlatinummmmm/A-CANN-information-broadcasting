@@ -5,7 +5,8 @@ import argparse, json, os, time, hashlib
 
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 import numpy as np
-from trajectories import trajectory
+from trajectories import exploration
+from protocols import protocol, ABLATIONS, SCHEDULES, STOPS
 import brainpy.math as bm
 import brainstate
 import jax
@@ -18,21 +19,6 @@ from query_dynamics import ThetaZeroDynamics
 ROOT = Path(__file__).resolve().parent
 C = 0.015803739428520203
 EPS = 1e-8
-STOPS = [
-    0,
-    1000,
-    5000,
-    10000,
-    20000,
-    50000,
-    100000,
-    150000,
-    200000,
-    250000,
-    300000,
-    350000,
-    400000,
-]
 
 
 def save(path, data):
@@ -97,8 +83,8 @@ def make_scan(m):
     return scan
 
 
-def stationary(positions, seed=42, steps=2800):
-    m = build_model(0, seed)
+def stationary(positions, seed=42, steps=2800, *, circuit="full"):
+    m = build_model(0, seed, circuit=circuit)
     dyn = ThetaZeroDynamics(m)
     positions = jnp.asarray(positions, dtype=jnp.float32)
     n = len(positions)
@@ -125,7 +111,7 @@ def stationary(positions, seed=42, steps=2800):
     )
 
 
-def query_cache(folder, positions):
+def query_cache(folder, positions, *, circuit="full"):
     """Cache key includes all model sources, settings, positions and query duration."""
 
     sources = [
@@ -134,6 +120,7 @@ def query_cache(folder, positions):
         *sorted((ROOT / "neural_navigation").glob("*.py")),
     ]
     h = hashlib.sha256(positions.tobytes() + b"2800_native_neural_band")
+    h.update(circuit.encode())
     for p in sources:
         h.update(p.read_bytes())
     folder = Path(folder) / h.hexdigest()[:20]
@@ -142,7 +129,7 @@ def query_cache(folder, positions):
         dest = folder / f"{lo:04d}.npz"
         if dest.exists():
             continue
-        raw, target = stationary(positions[lo : lo + 64])
+        raw, target = stationary(positions[lo : lo + 64], circuit=circuit)
         assert np.isfinite(raw).all()
         temporary = dest.with_suffix(f".{os.getpid()}.tmp.npz")
         np.savez(temporary, feature=np.asarray(code(jnp.asarray(raw))), target=target)
@@ -154,45 +141,35 @@ def query_cache(folder, positions):
 
 
 def main(args):
+    spec = protocol(args.condition, args.theta)
+    n = args.steps if args.steps is not None else spec.duration
+    if not 1 <= n <= spec.duration or (not args.smoke and n != spec.duration):
+        raise ValueError("Partial training requires --smoke")
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=False)
-    tr = trajectory(args.seed)
-    n = args.steps
-    if n < 1 or n > 400000:
-        raise ValueError("steps must be between 1 and 400000")
-    coeff = 0.53836008 if args.theta else 0.14859943
-    save(
-        out / "settings.json",
-        dict(
-            smoke=args.smoke,
-            seed=args.seed,
-            theta=args.theta,
-            steps=n,
-            coefficient=coeff,
-            backend="neural_dynamics",
-            adaptation="retained",
-            query_steps=2800,
-            region_horizon=400000,
-        ),
-    )
+    coeff = spec.coefficient
+    save(out / "settings.json", spec.settings(args.seed, n, args.smoke))
+    save(out / "status.json", dict(stage="trajectory", pid=os.getpid(), step=0))
+    tr = exploration(args.seed, spec.duration)
     save(out / "status.json", dict(stage="queries", pid=os.getpid(), step=0))
     pos = np.load(ROOT / "data/test_grid.npz")["position"].astype("f4")
-    distance = cKDTree(
-        np.vstack([tr["initial_position"], tr["position"][:400000]])
-    ).query(pos)[0]
+    distance = cKDTree(np.vstack([tr["initial_position"], tr["position"]])).query(pos)[
+        0
+    ]
     if args.smoke:
         # Small paired diagnostic. Use the same query dynamics and region definition.
         index = np.concatenate(
             [np.flatnonzero(mask)[:4] for mask in (distance <= 0.015, distance > 0.015)]
         )
         pos, distance = pos[index], distance[index]
-    query, target, pos = query_cache(ROOT / "cache/queries", pos)
+    query, target, pos = query_cache(ROOT / "cache/queries", pos, circuit=spec.circuit)
     masks = {
         "all": np.ones(len(pos), bool),
         "visited": distance <= 0.015,
         "unvisited": distance > 0.015,
     }
-    m = build_model(args.theta, args.seed)
+    strength = spec.theta_at(0)
+    m = build_model(strength, args.seed, circuit=spec.circuit)
     warmup(m, tr)
     scan = make_scan(m)
     xs = tuple(
@@ -227,17 +204,31 @@ def main(args):
         )
 
     evaluate(0)
+    stops = set(STOPS)
+    if spec.duration > 400000:
+        stops.update(range(600000, spec.duration + 1, 200000))
     for lo in range(0, n, 500):
+        new_strength = spec.theta_at(lo)
+        if new_strength != strength:
+            # Gate strength is static inside each compiled scan. Retrace on the
+            # existing network so neural state, theta phase and weights persist.
+            strength = new_strength
+            m.theta_strength_hd = m.theta_strength_gc = strength
+            scan = make_scan(m)
         hi = min(lo + 500, n)
         raw, y, _ = scan(*(x[lo:hi] for x in xs))
         w = learn(w, feature(raw), y, coeff, C, EPS)
         jax.block_until_ready(w)
-        if hi in STOPS or hi == n:
+        if hi in stops or hi == n:
             evaluate(hi)
         save(
             out / "status.json",
             dict(
-                stage="training", step=hi, pid=os.getpid(), elapsed=time.time() - start
+                stage="training",
+                theta=strength,
+                step=hi,
+                pid=os.getpid(),
+                elapsed=time.time() - start,
             ),
         )
         if not args.smoke and (hi % 100000 == 0 or hi == n):
@@ -262,9 +253,12 @@ def main(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--theta", type=int, choices=[0, 1], required=True)
+    p.add_argument("--theta", type=int, choices=[0, 1])
+    p.add_argument(
+        "--condition", default="main", choices=("main", *ABLATIONS, *SCHEDULES)
+    )
     p.add_argument("--seed", type=int, choices=[42, 43, 44], default=42)
-    p.add_argument("--steps", type=int, default=400000)
+    p.add_argument("--steps", type=int)
     p.add_argument("--output", required=True)
     p.add_argument(
         "--smoke",

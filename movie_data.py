@@ -15,9 +15,10 @@ from run import (
     jnp,
     offset,
     query_cache,
-    trajectory,
     warmup,
 )
+
+from trajectories import trajectory
 
 STEP, STOP = 5, 5000
 # Query the first bend at 5 cm spacing, in fractions of the 10 m arena.

@@ -92,11 +92,13 @@ def read_detail(folder):
     tr = trajectory(42)
     path = np.vstack((tr["initial_position"], tr["position"][:DETAIL_END]))
     runs = []
+    gains = []
     for theta in range(2):
         with np.load(folder / f"detail{theta}.npz") as data:
             np.testing.assert_array_equal(
                 data["time_ms"], np.arange(0, DETAIL_END + 1, DETAIL_STEP)
             )
+            gains.append(int(data["beta"]))
             xy = data["xy"]
             np.testing.assert_allclose(
                 xy, np.mgrid[36:61:0.5, 44:69:0.5][::-1].reshape(2, -1).T / 100
@@ -115,15 +117,19 @@ def read_detail(folder):
             flush=True,
         )
         runs.append((err, mec))
-    return path, tr["heading"], runs
+    if gains[0]!=gains[1] or gains[0] not in (8,16):
+        raise ValueError("The two movie conditions need the same readout gain")
+    return path, tr["heading"], runs, gains[0]
 
 
 def timeline():
+    # Lead with a labelled endpoint, then play the complete learning sequence.
+    yield from [DETAIL_END] * round(0.6 * FPS)
     yield from range(0, DETAIL_END, DETAIL_STEP)
-    yield from [DETAIL_END] * round(1.5 * FPS)
+    yield from [DETAIL_END] * round(1.8 * FPS)
 
 
-def scene(path, heading, runs):
+def scene(path, heading, runs, beta):
     # Agg truncates fractional pixels. Round up subpixel noise before streaming RGBA.
     dpi = 6 * 25.4
     fig = Figure(figsize=np.nextafter(np.array([WIDTH, HEIGHT]) * 6 / dpi, np.inf), dpi=dpi)
@@ -162,7 +168,8 @@ def scene(path, heading, runs):
     maps = []
     for i, (name, color, x) in enumerate([("Theta off", OFF, 10), ("Theta on", ON, 111)]):
         letter(x - 7, 5.4, "ab"[i])
-        text(x, 5.4, name, weight="bold", color=color)
+        label = "β = 16 (closeup)" if beta == 16 else "β = 8"
+        text(x, 5.4, f"{name}  ·  {label}", weight="bold", color=color)
         score = text(x + 89, 5.4, "", ha="right", color=color, weight="bold")
         ax = axes(x, 10, 89, 89)
         ax.set_axis_off()
@@ -212,7 +219,7 @@ def scene(path, heading, runs):
     text(
         99,
         115,
-        "5 ms/frame",
+        "5 ms sampling",
         ha="right",
         color=MUTED,
     )
@@ -340,8 +347,8 @@ def render(folder, out):
         raise subprocess.CalledProcessError(pipe.returncode, cmd)
 
     filters = (
-        "scale=525:455:flags=lanczos,split[a][b];"
-        "[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none"
+        "fps=12,scale=525:455:flags=lanczos,split[a][b];"
+        "[a]palettegen=max_colors=80[p];[b][p]paletteuse=dither=none"
     )
     subprocess.run(
         ffmpeg(

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.stats import ttest_rel
+from protocols import protocol
 
 ROOT = Path(__file__).resolve().parent
 
@@ -85,21 +86,14 @@ def verify_metrics():
     )
 
 
-def read_run(path, seed, theta, steps, smoke):
+def read_run(path, seed, theta, steps, smoke, *, condition="main"):
     """Check identity, sample size and metrics against saved per-position arrays."""
     attrs = json.loads((path / "settings.json").read_text())
     run = json.loads((path / "complete.json").read_text())
-    expected = dict(
-        seed=seed,
-        theta=theta,
-        smoke=smoke,
-        steps=steps,
-        query_steps=2800,
-        region_horizon=400000,
-        backend="neural_dynamics",
-        adaptation="retained",
-        coefficient=0.53836008 if theta else 0.14859943,
-    )
+    spec = protocol(condition, theta)
+    expected = spec.settings(seed, steps, smoke)
+    if not smoke and steps != spec.duration:
+        raise ValueError("Incomplete training")
     if attrs != expected or not run["passed"] or run["steps"] != steps:
         raise ValueError(
             f"Unexpected protocol in {path}. Choose a fresh --runs directory."
@@ -109,6 +103,8 @@ def read_run(path, seed, theta, steps, smoke):
     if sorted(set(times)) != times or times[0] != 0 or times[-1] != steps:
         raise ValueError(f"Invalid evaluation schedule in {path}")
     for r in records:
+        if r["seconds"] != r["step"] * 0.001:
+            raise ValueError("Time and step disagree")
         with np.load(path / f"errors_{r['step']:07d}.npz") as d:
             errors = d["relative_l2"]
             if (
@@ -134,6 +130,8 @@ def read_run(path, seed, theta, steps, smoke):
 
 def validate():
     verify_metrics()
+    with (ROOT / "validation/learning.csv").open() as f:
+        check_curves(list(csv.DictReader(f)), check_endpoints=True)
     for theta in (0, 1):
         path = Path("runs/smoke") / f"theta{theta}_seed42"
         print(path, read_run(path, 42, theta, 500, True)[-1])
@@ -146,3 +144,52 @@ def validate():
             print(area, "RMS displacement (m), off / on", rms)
             if not 0 <= rms[0] < rms[1] < 1:
                 raise ValueError(area)
+
+
+def check_curves(rows, *, check_endpoints=False):
+    """Check the matched cohort and compare per-seed and pooled endpoints."""
+    from protocols import MAIN_STEPS, STOPS
+
+    records = {
+        (int(row["theta"]), int(row["seed"]), int(row["step"])): row for row in rows
+    }
+    keys = {
+        (theta, seed, t) for theta in (0, 1) for seed in (42, 43, 44) for t in STOPS
+    }
+    if keys != set(records) or len(keys) != len(rows):
+        raise ValueError("Expected all checkpoints from three paired trajectories")
+    for row in rows:
+        for region in ("all", "visited", "unvisited"):
+            value = float(row[region])
+            if not np.isfinite(value) or value < 0:
+                raise ValueError("Nonfinite or negative prediction error")
+            if int(row["step"]) == 0:
+                np.testing.assert_allclose(value, 1.0, atol=1e-6)
+    with (ROOT / "reference/selected_seed_endpoints.csv").open() as f:
+        endpoints = {(r["group"], int(r["seed"])): r for r in csv.DictReader(f)}
+    with (ROOT / "reference/final_metrics.csv").open() as f:
+        reference = {
+            (r["endpoint_group"], r["region"]): float(r["mean"])
+            for r in csv.DictReader(f)
+            if r["experiment"] == "main_learning"
+        }
+    for theta, group in enumerate(("paper_without", "paper_with")):
+        for region in ("all", "visited", "unvisited"):
+            values = np.array(
+                [
+                    float(records[theta, seed, MAIN_STEPS][region])
+                    for seed in (42, 43, 44)
+                ]
+            )
+            stored = np.array(
+                [float(endpoints[group, seed][region]) for seed in (42, 43, 44)]
+            )
+            if check_endpoints:
+                # Check the published cohort at 0.01 percentage point precision.
+                np.testing.assert_allclose(values, stored, rtol=0, atol=1e-4)
+                np.testing.assert_allclose(
+                    values.mean(), reference[group, region], rtol=0, atol=1e-4
+                )
+            print(
+                f"θ={theta} {region}: mean {values.mean():.8f}, reference {reference[group, region]:.8f}, max absolute seed difference {np.abs(values - stored).max():.8g}"
+            )

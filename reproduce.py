@@ -5,10 +5,44 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from protocols import ABLATIONS, SCHEDULES, protocol
 
 
 def invoke(*args):
     subprocess.run([sys.executable, *map(str, args)], check=True)
+
+
+def controls(args):
+    from verify import read_run
+    from plots import control_panels
+
+    choices = ABLATIONS if args.task == "ablation" else SCHEDULES
+    conditions = [args.condition] if args.condition else choices
+    folder = args.runs or Path("runs") / (args.task + ("-smoke" if args.smoke else ""))
+    series = {}
+    for name in conditions:
+        spec = protocol(name)
+        steps = 500 if args.smoke else spec.duration
+        path = folder / f"{name}_seed{args.seed}"
+        if not path.exists():
+            invoke(
+                "run.py",
+                "--condition",
+                name,
+                "--seed",
+                args.seed,
+                "--steps",
+                steps,
+                "--output",
+                path,
+                *(["--smoke"] if args.smoke else []),
+            )
+        series[name] = read_run(
+            path, args.seed, None, steps, args.smoke, condition=name
+        )
+        print(path, series[name][-1], flush=True)
+    if not args.smoke and not args.condition:
+        control_panels(args.task, series, args.seed)
 
 
 def main():
@@ -29,7 +63,20 @@ def main():
         if task == "train":
             sub.add_argument("--seed", type=int, choices=(42, 43, 44))
             sub.add_argument("--theta", type=int, choices=(0, 1))
+    for task, conditions in (("ablation", ABLATIONS), ("anneal", SCHEDULES)):
+        sub = commands.add_parser(task)
+        sub.add_argument("--condition", choices=conditions)
+        sub.add_argument("--seed", type=int, choices=(42, 43, 44), default=42)
+        sub.add_argument("--runs", type=Path)
+        sub.add_argument(
+            "--smoke",
+            action="store_true",
+            help="500 steps with eight stationary queries",
+        )
     args = p.parse_args()
+    if args.task in ("ablation", "anneal"):
+        controls(args)
+        return
     if args.task == "check":
         invoke("-m", "pytest", "-q", "test_reproduction.py")
     elif args.task == "reference":

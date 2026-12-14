@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from layout import BLUE, GREEN, INK, OUT, RED, finish, movie, plate
-from verify import read_run
+from verify import read_run, check_curves
 
 REF = Path("reference")
 REGIONS = ("all", "visited", "unvisited")
@@ -161,6 +161,9 @@ def reference_panels():
         for r in metrics
         if r["experiment"] == "main_learning" and r["region"] == "all"
     ]
+    # Leave room for full model names without changing the row's y alignment.
+    box = axes[5].get_position()
+    axes[5].set_position([box.x0 + 0.055, box.y0, box.width - 0.055, box.height])
     axes[5].barh(
         range(5),
         [float(r["mean"]) for r in main],
@@ -170,7 +173,7 @@ def reference_panels():
     )
     axes[5].set(
         yticks=range(5),
-        yticklabels=["On", "Off", "VH +", "VH −", "ALP"],
+        yticklabels=["On", "Off", "Vector-HaSH (+)", "Vector-HaSH (−)", "ALPaCA"],
         xlabel="Mean relative L2 error",
         title="Model comparison at 400 s",
     )
@@ -241,12 +244,18 @@ def reference_panels():
 
 
 def learning(root):
+    rows = []
     fig, axes = plate()
     for theta, color in enumerate((INK, BLUE)):
         runs = [
             read_run(root / f"theta{theta}_seed{s}", s, theta, 400000, False)
             for s in (42, 43, 44)
         ]
+        for seed, run in zip((42, 43, 44), runs):
+            rows.extend(
+                dict(theta=theta, seed=seed, step=r["step"], **r["metrics"])
+                for r in run
+            )
         t = [r["seconds"] for r in runs[0]]
         for run in runs:
             np.testing.assert_array_equal(t, [r["seconds"] for r in run])
@@ -261,4 +270,68 @@ def learning(root):
             )
             ax.legend()
             print(k, theta, avg[-1], sd[-1])
+    check_curves(rows)
+    with (OUT / "learning.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
     finish(fig, "learning")
+
+
+def control_panels(task, series, seed):
+    """Plot complete runs of one paired control experiment."""
+    from protocols import ANNEAL, FIXED
+
+    fig, axes = plate()
+    if task == "ablation":
+        for key, label, color in (
+            ("fixed-1", "Full", BLUE),
+            ("same-scale", "Same scale", INK),
+            ("no-recurrence", "No recurrence", GREEN),
+        ):
+            r = series[key]
+            axes[0].plot(
+                [v["seconds"] for v in r],
+                [v["metrics"]["all"] for v in r],
+                color=color,
+                label=label,
+            )
+        axes[0].set(
+            title="Circuit controls",
+            xlabel="Exploration time (s)",
+            ylabel="Mean relative L2 error",
+        )
+        axes[0].legend()
+        for ax, region, label in zip(
+            axes[1:], ("all", "unvisited"), ("All locations", "Unvisited")
+        ):
+            ax.plot(
+                list(FIXED.values()),
+                [series[k][-1]["metrics"][region] for k in FIXED],
+                "o-",
+                color=BLUE,
+            )
+            ax.set(
+                title=label + " at 400 s",
+                xlabel="Theta strength",
+                ylabel="Mean relative L2 error",
+            )
+    else:
+        for ax, region, label in zip(axes, REGIONS, LABELS):
+            for k, c in zip(("off", "on", "annealed"), (INK, BLUE, GREEN)):
+                r = series[k]
+                ax.plot(
+                    [v["seconds"] for v in r],
+                    [v["metrics"][region] for v in r],
+                    label=k.capitalize(),
+                    color=c,
+                )
+            for time, _ in ANNEAL[1:]:
+                ax.axvline(time / 1000, ls=":", lw=0.6, color="#a8bac9", zorder=0)
+            ax.set(
+                title=label,
+                xlabel="Exploration time (s)",
+                ylabel="Mean relative L2 error",
+            )
+            ax.legend()
+    finish(fig, f"{task}-seed{seed}")
