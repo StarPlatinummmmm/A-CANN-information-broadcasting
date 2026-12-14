@@ -23,10 +23,6 @@ How does an animal learn about places it has yet to visit? In this model, head-d
 
 In the [400 s reference experiment](reference/final_metrics.csv), mean relative prediction error at unvisited locations falls from **0.783 without sweeps to 0.618 with sweeps** across three paired trajectories. At visited locations the corresponding errors are 0.211 and 0.244. Both conditions retain adaptation.
 
-![Decoded positions in the medial entorhinal cortex and hippocampus with and without theta sweeps](examples/sweeps.gif)
-
-*The same trajectory drives both conditions. The animation highlights the current 100 ms theta cycle.*
-
 ## Quick start
 
 Use Python 3.11–3.13 in a fresh environment. The paired short runs and reference plots run on a CPU.
@@ -59,7 +55,7 @@ Use `--beta 8` with a separate output directory for the reference width. The 400
 
 | Command | Experiment and output |
 |---|---|
-| `python reproduce.py sweeps` | Decode five grid and place modules and render [Figure 2](examples/figure2.pdf) and the [animation](examples/sweeps.gif). |
+| `python reproduce.py sweeps` | Decode five grid and place modules and render [Figure 2](examples/figure2.pdf). |
 | `python reproduce.py smoke` | Train both conditions for 500 steps on seed 42 and evaluate eight positions. |
 | `python reproduce.py train` | Train both conditions for 400 s each on seeds 42, 43 and 44. Evaluate all 2,601 positions. |
 | `python reproduce.py figures` | Plot the six completed training runs in `outputs/learning.pdf`. |
