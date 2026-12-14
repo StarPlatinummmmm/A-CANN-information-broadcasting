@@ -4,10 +4,11 @@
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-008177)](LICENSE)
 [![BrainPy](https://img.shields.io/badge/BrainPy-2.8%2B-1466a0)](https://pypi.org/project/brainpy/)
 
-**Tianhao Chu<sup>1</sup>, Jinfan He<sup>1</sup>, Zilong Ji<sup>2</sup>, Fang Fang<sup>1</sup> and Si Wu<sup>1,3,∗</sup>**
+**Tianhao Chu<sup>1,†</sup>, Jinfan He<sup>1,†</sup>, Zilong Ji<sup>2</sup>, Fang Fang<sup>1</sup> and Si Wu<sup>1,3,∗</sup>**
 
 <sup>1</sup> Peking University<br>
 <sup>2</sup> University College London<br>
+<sup>†</sup> Tianhao Chu and Jinfan He contributed equally and share first authorship.<br>
 <sup>3,∗</sup> Correspondence to [Si Wu](mailto:siwu@pku.edu.cn)
 
 ![Learning across a bend with theta off and on. Five grid modules trace alternating sweeps over the prediction error maps.](examples/broadcast.gif)
